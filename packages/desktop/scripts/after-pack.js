@@ -4,6 +4,7 @@ const path = require("path");
 const { smokePackagedDesktopApp } = require("../e2e/packaged-app-smoke.js");
 
 const { installLinuxLauncher } = require("./linux-sandbox");
+const { giveMacExecutablesOwnUuids } = require("./mac-executable-uuid");
 
 const EXECUTABLE_NAME = "Paseo";
 
@@ -119,6 +120,16 @@ exports.default = async function afterPack(context) {
 
   if (platform === "linux") {
     installLinuxLauncher(context.appOutDir);
+  }
+
+  // macOS Local Network privacy must not take this app for another Electron app
+  // (mac-executable-uuid.js). Signing runs after this hook and covers the new bytes.
+  if (platform === "darwin" || platform === "mas") {
+    giveMacExecutablesOwnUuids({
+      appPath: path.join(context.appOutDir, `${EXECUTABLE_NAME}.app`),
+      executableName: EXECUTABLE_NAME,
+      appId: context.packager.appInfo.id,
+    });
   }
 
   if (platform === "linux" || platform === "win32") {

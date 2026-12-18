@@ -50,6 +50,8 @@ mac:
   sign: ./scripts/mac-sign.js
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.inherit.plist
+  extendInfo:
+    NSLocalNetworkUsageDescription: "Paseo and the agents it runs connect to computers and development servers on your local network."
   extraResources:
     - from: bin/paseo
       to: bin/paseo
